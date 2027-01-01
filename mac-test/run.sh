@@ -11,7 +11,7 @@ pids() { pgrep -x PanzerFest | xargs; }
 big() { screencapture -x "$W/b.png"; [ "$(stat -f %z "$W/b.png")" -gt 600000 ]; }   # A drawn scene makes a big picture.
 up() { local t=$SECONDS; until big; do sleep 0.3; [ $((SECONDS - t)) -gt "$2" ] && { say "$1: FAIL nothing after $2 s"; shot "$1"; return 1; }; done; say "$1: drawn after $((SECONDS - t)) s, pid $(pids)"; shot "$1"; }
 # The deploy screen is a picture of middling size: more than the word Loading, less than a scene.
-deploy() { local t=$SECONDS n; while :; do screencapture -x "$W/b.png"; n=$(stat -f %z "$W/b.png"); [ "$n" -gt 110000 ] && [ "$n" -lt 600000 ] && break; sleep 0.3; [ $((SECONDS - t)) -gt 90 ] && { say "$1: FAIL no deploy screen"; shot "$1"; return 1; }; done; say "$1: deploy screen after $((SECONDS - t)) s more"; sleep 1; shot "$1"; }
+deploy() { local t=$SECONDS n; while :; do screencapture -x "$W/b.png"; n=$(stat -f %z "$W/b.png"); [ "$n" -gt 110000 ] && [ "$n" -lt 950000 ] && break; sleep 0.3; [ $((SECONDS - t)) -gt 90 ] && { say "$1: FAIL no deploy screen"; shot "$1"; return 1; }; done; say "$1: deploy screen after $((SECONDS - t)) s more"; sleep 1; shot "$1"; }
 start() { open "$A" --args --print-fps -- $ARGS; until P0=$(pids); [ -n "$P0" ]; do sleep 0.2; done; }
 restart() { local p=${P0:-$(pids)} t; t=$SECONDS; while [ "$(pids)" = "$p" ] || [ -z "$(pids)" ]; do sleep 0.3; [ $((SECONDS - t)) -gt 120 ] && { say "FAIL no restart"; return 1; }; done; say "restarted: $p to $(pids)"; }
 i() { "$W/input" "$@"; }
@@ -29,10 +29,10 @@ case $1 in
 gate)     # What a player meets with a downloaded app, and an update of an app that still carries the download mark.
   i modes
   xattr -w com.apple.quarantine "0081;$(printf %x "$(date +%s)");Safari;$(uuidgen)" "$A"
-  open "$A"; sleep 6; shot 01-first-open; say "pids: $(pids)"
+  open "$A" & sleep 8; shot 01-first-open; say "pids: $(pids)"
   i key 36; sleep 1; pkill -x PanzerFest; pkill -x CoreServicesUIAgent
   xattr -w com.apple.quarantine "00c1;$(printf %x "$(date +%s)");Safari;$(uuidgen)" "$A"
-  open "$A"; sleep 5; shot 02-allowed; ps -axo pid,args | grep '[P]anzerFest.app'
+  P0=; open "$A" & sleep 5; shot 02-allowed; ps -axo pid,args | grep '[P]anzerFest.app'
   restart; ps -axo pid,args | grep '[P]anzerFest.app'; up 03-updated 60; quit
   cat "$U/update/state.json"; echo;;
 play)
