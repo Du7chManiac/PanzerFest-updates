@@ -1,0 +1,26 @@
+name: Mac test
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/project-thread-rj755p"]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: mac-test
+      - run: mac-test/probe.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pictures-${{ matrix.os }}
+          path: out
+          retention-days: 7
