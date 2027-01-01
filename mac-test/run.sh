@@ -21,7 +21,7 @@ quit() { osascript -e 'tell application "PanzerFest" to quit' 2>/dev/null; local
 
 curl -sSL -o "$W/a.zip" https://github.com/Du7chManiac/PanzerFest-updates/raw/main/PanzerFest-macOS.zip
 mkdir -p ~/Downloads; rm -rf ~/Downloads/PanzerFest.app; ditto -xk "$W/a.zip" ~/Downloads; A=~/Downloads/PanzerFest.app
-SIZE=$(i size); say "$(sw_vers -productVersion), screen $SIZE"
+SIZE=$(i size | head -1); say "$(sw_vers -productVersion), screen $SIZE"
 
 case $1 in
 gate)     # What a player meets with a downloaded app, and an update of an app that still carries the download mark.
@@ -40,6 +40,7 @@ play)
   i key 36; (sample PanzerFest 15 -file "$O/sample-battle.txt" >/dev/null 2>&1) & film battle 25; shot 05-deploy
   press -194 -59; sleep 3; shot 06-battle
   i move $(at 900 200); i key 13 3000; shot 07-drive; i click $(at 900 200); sleep 0.25; shot 08-fire
+  i move $(at 640 0); sleep 2; shot 08b-aim-at-top; i move $(at 900 200)
   i key 20; sleep 1; shot 09-shell-3; i pan 20; sleep 1; shot 10-pan-up; i pan -40; sleep 1; shot 11-pan-down
   (i key 48 1500) & sleep 0.8; shot 12-scores; wait $!
   osascript -e 'tell application "Finder" to activate'; sleep 4; shot 13-finder; i move 300 300; sleep 1; shot 14-finder-mouse
