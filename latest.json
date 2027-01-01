@@ -1,8 +1,8 @@
 {
-  "version": "0.1.2",
+  "version": "0.2.0",
   "shell": 1,
-  "sha256": "9a6c659fab3c70f771c676d6f96fd68cd6997517e859af4fc9314b2e08529aa6",
-  "notes": "Play with an Xbox controller: pair it over Bluetooth and press any button. Points you hold repair your tank and bring new shells. A red arc shows where a hit came from.",
+  "sha256": "aeaa56283035f501660072d1cbc1528e713d6212be770bde864a72bf311856d8",
+  "notes": "Houses, hedge banks, trees and fuel barrels can be destroyed. Shells leave craters. Smoke and explosions are bigger.",
   "app_url": "https://github.com/Du7chManiac/PanzerFest-updates/raw/main/PanzerFest-macOS.zip",
   "fingerprint": "a6daec1a7856e59ca2df6d09ce0b3eeca39ec10d62d545927c85b2e46af909e7"
 }
