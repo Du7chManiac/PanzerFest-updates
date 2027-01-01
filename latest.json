@@ -1,8 +1,8 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "shell": 1,
-  "sha256": "aeaa56283035f501660072d1cbc1528e713d6212be770bde864a72bf311856d8",
-  "notes": "Houses, hedge banks, trees and fuel barrels can be destroyed. Shells leave craters. Smoke and explosions are bigger.",
+  "sha256": "509a3f774c5ad93ef92a30c5022dc71934fb33a5ffd0aafbda5674f1b22e233b",
+  "notes": "Four new tanks: IS-2, M18 Hellcat, Tiger II and Panzer IV. A second map: Hungary in the winter of 1945, which you choose in the menu.",
   "app_url": "https://github.com/Du7chManiac/PanzerFest-updates/raw/main/PanzerFest-macOS.zip",
   "fingerprint": "a6daec1a7856e59ca2df6d09ce0b3eeca39ec10d62d545927c85b2e46af909e7"
 }
