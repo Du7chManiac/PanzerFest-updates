@@ -1,8 +1,8 @@
 {
-  "version": "0.4.0",
+  "version": "0.4.1",
   "shell": 1,
-  "sha256": "e10abb93be4de47f244949c800ce1b3f031d23a2df61a3148eda8df6e2fa92bd",
-  "notes": "Realistic explosions, smoke and muzzle flashes, a different look for each shell, burning wrecks that can lose their turret, and sounds made from real recordings.",
+  "sha256": "1ccd90c9f7ad416d9fad4c151506c8879bb2134ea1c4dce0c7c62d03e8d487a7",
+  "notes": "A loading screen instead of a frozen menu. The battle pauses when you switch to another app, and the Mac menu bar stays hidden in full screen.",
   "app_url": "https://github.com/Du7chManiac/PanzerFest-updates/raw/main/PanzerFest-macOS.zip",
   "fingerprint": "a6daec1a7856e59ca2df6d09ce0b3eeca39ec10d62d545927c85b2e46af909e7"
 }
