@@ -11,16 +11,19 @@ jobs:
       fail-fast: false
       matrix:
         os: [macos-15]
+        part: [gate, play, battle]
+        include:
+          - {os: macos-26, part: play}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 12
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v5
         with:
           sparse-checkout: mac-test
-      - run: mac-test/probe.sh
+      - run: mac-test/run.sh ${{ matrix.part }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: pictures-${{ matrix.os }}
+          name: ${{ matrix.os }}-${{ matrix.part }}
           path: out
           retention-days: 7
