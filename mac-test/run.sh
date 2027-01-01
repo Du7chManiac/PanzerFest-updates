@@ -38,7 +38,7 @@ gate)     # What a player meets with a downloaded app, and an update of an app t
 play)
   start; sleep 4; shot 00-first-start; restart; up 01-updated 60; sleep 2; quit
   say "second start"; start; up 02-again 40; sleep 3
-  press -215 293; sleep 2; shot 03-settings; i key 53; sleep 1
+  press -215 414; sleep 2; shot 03-settings; i key 53; sleep 1
   press -194 -59; sleep 2; shot 04-loading; deploy 05-deploy
   press -194 -59; sleep 4; shot 06-battle
   i move $(at 900 200); i key 13 3000; shot 07-drive; i click $(at 900 200); sleep 0.25; shot 08-fire
