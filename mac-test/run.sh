@@ -55,4 +55,5 @@ battle)   # A whole battle without touching anything: memory, crashes and the re
   quit;;
 esac
 echo; ls "$U" "$U/update"; for f in "$U"/logs/*; do cp "$f" "$O"; echo "== $(basename "$f")"; grep -v 'Project FPS' "$f"; grep -o 'Project FPS: [0-9]*' "$f" | awk '{print $3}' | xargs; done
+grep -qE "^(SCRIPT )?ERROR" "$O"/*.log && say "FAIL errors in the game's log"
 cp ~/Library/Logs/DiagnosticReports/PanzerFest* "$O" 2>/dev/null && say "FAIL it crashed"; true

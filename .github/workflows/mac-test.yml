@@ -1,8 +1,10 @@
+# Plays the released app on GitHub's Macs after every new version, or when started by hand. Pictures are kept with the run.
 name: Mac test
 on:
   workflow_dispatch:
   push:
-    branches: ["claude/project-thread-rj755p"]
+    branches: [main]
+    paths: [latest.json]
 concurrency:
   group: mac-test
   cancel-in-progress: true
@@ -13,18 +15,21 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15]
-        part: [gate]
+        include:
+          - {os: macos-15, part: play}
+          - {os: macos-26, part: play}
+          - {os: macos-15, part: battle}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 35
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v5
         with:
           sparse-checkout: mac-test
-      - run: mac-test/run.sh ${{ matrix.part }}
+      - run: mac-test/run.sh ${{ matrix.part }} 2>&1 | tee log.txt
+      - run: if grep FAIL log.txt; then exit 1; fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: ${{ matrix.os }}-${{ matrix.part }}
           path: out
-          retention-days: 7
+          retention-days: 14
